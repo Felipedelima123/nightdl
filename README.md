@@ -6,6 +6,10 @@
 ![Built with](https://img.shields.io/badge/built%20with-Go%20%2B%20Wails%20%2B%20React-8be9fd)
 ![License](https://img.shields.io/badge/license-MIT-50fa7b)
 
+<br />
+
+![nightdl ready to download](https://raw.githubusercontent.com/Felipedelima123/nightdl/main/images/nigthdl-ready.png)
+
 ---
 
 ## The story behind this app
@@ -20,6 +24,19 @@ So I built **nightdl** — a clean, simple, no-nonsense desktop app that does on
 downloads YouTube videos safely, without ads, trackers, or suspicious installers.
 
 No browser extension. No website. No bullshit. Just open the app, paste the link, and download.
+
+---
+
+## Screenshots
+
+### Pick your format and hit download
+![Ready to download](https://raw.githubusercontent.com/Felipedelima123/nightdl/main/images/nigthdl-ready.png)
+
+### Real-time progress — no black boxes
+![Download in progress](https://raw.githubusercontent.com/Felipedelima123/nightdl/main/images/nigthdl-downloading.png)
+
+### The app
+![nightdl](https://raw.githubusercontent.com/Felipedelima123/nightdl/main/images/nightdl.png)
 
 ---
 
