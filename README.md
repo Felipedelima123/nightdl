@@ -8,8 +8,6 @@
 
 <br />
 
-![nightdl ready to download](https://raw.githubusercontent.com/Felipedelima123/nightdl/main/images/nigthdl-ready.png)
-
 ---
 
 ## The story behind this app
@@ -26,18 +24,7 @@ downloads YouTube videos safely, without ads, trackers, or suspicious installers
 No browser extension. No website. No bullshit. Just open the app, paste the link, and download.
 
 ---
-
-## Screenshots
-
-### Pick your format and hit download
-![Ready to download](https://raw.githubusercontent.com/Felipedelima123/nightdl/main/images/nigthdl-ready.png)
-
-### Real-time progress — no black boxes
-![Download in progress](https://raw.githubusercontent.com/Felipedelima123/nightdl/main/images/nigthdl-downloading.png)
-
-### The app
-![nightdl](https://raw.githubusercontent.com/Felipedelima123/nightdl/main/images/nightdl.png)
-
+![nightdl ready to download](https://raw.githubusercontent.com/Felipedelima123/nightdl/main/images/nigthdl-ready.png)
 ---
 
 ## Features
