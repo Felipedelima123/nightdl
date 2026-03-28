@@ -1,0 +1,104 @@
+name: Build
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  # ── macOS (universal: arm64 + amd64) ────────────────────────────────────────
+  build-macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install Wails
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@latest
+
+      - name: Install frontend deps
+        working-directory: frontend
+        run: bun install
+
+      - name: Download yt-dlp (macOS universal)
+        run: |
+          mkdir -p binaries
+          curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_macos \
+            -o binaries/yt-dlp
+          chmod +x binaries/yt-dlp
+
+      - name: Download ffmpeg arm64
+        run: |
+          curl -L https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-arm64 \
+            -o binaries/ffmpeg-arm64
+          chmod +x binaries/ffmpeg-arm64
+
+      - name: Download ffmpeg amd64
+        run: |
+          curl -L https://evermeet.cx/ffmpeg/getrelease/ffmpeg/zip -o /tmp/ffmpeg.zip
+          unzip /tmp/ffmpeg.zip -d /tmp/ffmpeg-extract
+          cp /tmp/ffmpeg-extract/ffmpeg binaries/ffmpeg-amd64
+          chmod +x binaries/ffmpeg-amd64
+
+      - name: Build (universal)
+        run: wails build -platform darwin/universal -clean
+
+      - name: Package DMG
+        run: |
+          APP="build/bin/YouTube Downloader.app"
+          DMG="build/bin/YouTube-Downloader-macOS.dmg"
+          hdiutil create -volname "YouTube Downloader" \
+            -srcfolder "$APP" -ov -format UDZO "$DMG"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YouTube-Downloader-macOS
+          path: build/bin/YouTube-Downloader-macOS.dmg
+
+  # ── Windows (amd64) ─────────────────────────────────────────────────────────
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install Wails
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@latest
+
+      - name: Install frontend deps
+        working-directory: frontend
+        run: bun install
+
+      - name: Download yt-dlp (Windows)
+        shell: bash
+        run: |
+          mkdir -p binaries
+          curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe \
+            -o binaries/yt-dlp.exe
+
+      - name: Download ffmpeg (Windows)
+        shell: bash
+        run: |
+          curl -L "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip" \
+            -o /tmp/ffmpeg.zip
+          unzip /tmp/ffmpeg.zip -d /tmp/ffmpeg-extract
+          cp /tmp/ffmpeg-extract/ffmpeg-master-latest-win64-gpl/bin/ffmpeg.exe binaries/ffmpeg.exe
+
+      - name: Build
+        run: wails build -platform windows/amd64 -clean
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YouTube-Downloader-Windows
+          path: build/bin/youtube-downloader.exe
